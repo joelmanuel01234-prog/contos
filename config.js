@@ -9,6 +9,6 @@ window.CONTOS = {
   precoNormal: 6500,
   pagamentoNormal: 'https://pay.kuenha.com/01a2be94-139c-7280-8afa-05f7220353fc', // Kuenha, preço normal
 
-  pixel: '',                 // número do pixel da Meta (vazio = desligado)
+  pixel: '30327953313560776', // número do pixel da Meta (vazio = desligado)
   moeda: 'AOA'
 };
