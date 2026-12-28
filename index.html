@@ -27,6 +27,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 header{position:sticky;top:0;z-index:5;background:#fff;padding-top:env(safe-area-inset-top)}
 header b{display:block;max-width:520px;margin:0 auto;padding:15px 24px 13px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.faixa{display:flex;align-items:stretch;background:var(--c);color:#fff;font-size:14px;font-weight:600;line-height:36px;height:36px;overflow:hidden}
+.corre{flex:1;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px);mask-image:linear-gradient(90deg,transparent,#000 18px)}
+.corre div{display:inline-flex;white-space:nowrap;animation:corre 16s linear infinite;will-change:transform}
+.corre span{padding-right:38px}.corre s{opacity:.72;font-weight:400}
+@keyframes corre{to{transform:translateX(-50%)}}
+.falta{flex:none;background:#4E0C17;padding:0 14px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
 .barra{height:3px;background:var(--l)}
 .barra i{display:block;height:100%;width:0;background:var(--c);transition:width .35s ease}
 
@@ -46,6 +52,9 @@ main{max-width:520px;margin:0 auto;padding:0 24px}
 .r button.ok{box-shadow:0 0 0 3px rgba(110,20,35,.22)}
 .r button:not(.sim).ok{border-color:var(--c);background:#FBF5F6}
 
+#nome input{width:100%;margin-top:28px;height:62px;padding:0 18px;border:1.5px solid #8F949B;border-radius:8px;background:#fff;color:var(--t);font:600 20px LF,sans-serif;-webkit-appearance:none}
+#nome input::placeholder{color:#8F949B;font-weight:400}#nome input:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(110,20,35,.16)}
+#nome .erro{color:var(--c);font-size:16px;font-weight:600;margin-top:10px}#nome .r{margin-top:14px}
 .foto{margin:26px -24px 0;background:var(--f);padding:22px 24px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
 .foto img{width:100%;border-radius:6px}
 .trecho{margin-top:26px;border-left:3px solid var(--c);padding-left:18px;font-size:19px;line-height:1.6}
@@ -53,13 +62,16 @@ main{max-width:520px;margin:0 auto;padding:0 24px}
 
 .folhas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:26px -24px 0;padding:0 24px 6px;scrollbar-width:none}
 .folhas::-webkit-scrollbar{display:none}
-.folhas img{flex:none;width:56%;aspect-ratio:9/16;border:1px solid var(--l);border-radius:8px;scroll-snap-align:center;background:var(--f)}
+.folhas img{flex:none;width:53%;aspect-ratio:9/16;border:1px solid var(--l);border-radius:8px;scroll-snap-align:center;background:var(--f)}
 
 .o{padding:30px 0 0}
 .o h1{font-size:clamp(28px,8.2vw,36px)}
 .o .sub{margin-top:12px;color:var(--s);font-size:18px}
 .livro{display:flex;gap:20px;align-items:center;margin-top:28px}
 .livro img{width:42%;flex:none;border-radius:8px;border:1px solid var(--l)}
+.livro s{color:var(--s);font-size:20px}.livro .promo span{display:block;width:max-content;font-size:13px;font-weight:600;line-height:1;color:#fff;background:var(--c);padding:6px 9px;border-radius:4px;margin-bottom:10px}
+.conta{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:13px 18px;border:1px solid var(--l);border-radius:8px;background:var(--f);font-weight:600}.conta b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--c);line-height:1.1}.conta+.bt{margin-top:12px}
+.acabou .promo{display:none}
 .livro .v{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .livro .v+p{color:var(--s);font-size:16px;margin-top:8px;line-height:1.45}
 .o .bt{margin-top:24px}
@@ -86,64 +98,71 @@ footer{font-size:14px;color:var(--s);padding:30px 0 calc(110px + env(safe-area-i
 </style>
 </head>
 <body>
-<header><b>Contos Bíblicos</b><div class="barra" aria-hidden="true"><i id="prog"></i></div></header>
+<header>
+  <div class="faixa" id="faixa"><div class="corre" aria-hidden="true"><div id="corre"></div></div><div class="falta" role="timer" aria-label="Tempo que falta para a promoção acabar"><span id="relogio1">45:00</span></div></div>
+  <b>Contos Bíblicos</b><div class="barra" aria-hidden="true"><i id="prog"></i></div></header>
 <main id="app">
 
 <div class="p q on" id="q1" data-v="8"><h1>Quer que o seu filho cresça mais perto de Jesus?</h1>
-  <div class="r"><button class="sim" data-ir="q2">Sim</button><button data-ir="q1n">Não</button></div></div>
+  <div class="r"><button class="sim" data-ir="dentro">Sim</button><button data-ir="q1n">Não</button></div></div>
 
-<div class="p q" id="q1n" data-v="14"><h1>E se um dia ele lhe perguntar quem é Jesus, gostava de saber explicar-lhe?</h1>
-  <div class="r"><button class="sim" data-ir="q2">Sim</button><button data-ir="fica">Não</button></div></div>
+<div class="p q" id="q1n" data-v="12"><h1>E se um dia ele lhe perguntar quem é Jesus, gostava de saber explicar-lhe?</h1>
+  <div class="r"><button class="sim" data-ir="dentro">Sim</button><button data-ir="fica">Não</button></div></div>
 
-<div class="p q" id="fica" data-v="14"><h1>Obrigado pela sua resposta.</h1><p>Talvez ainda não seja o momento. Se mudar de ideias, pode ver o livro que fizemos para os pais que querem começar.</p>
+<div class="p q" id="fica" data-v="16"><h1>Obrigado pela sua resposta.</h1><p>Talvez ainda não seja o momento. Se mudar de ideias, pode ver o livro que fizemos para os pais que querem começar.</p>
   <div class="r"><button class="sim" data-ir="dentro">Ver o livro</button></div></div>
 
-<div class="p q" id="q2" data-v="22"><h1>Hoje, ele passa mais tempo no telemóvel do que a ouvir falar de Jesus?</h1>
+<div class="p q alto" id="dentro" data-v="22"><h1>A Bíblia Infantil, por dentro</h1><p>40 histórias, da Criação a Jesus. Letra grande, para ler no telemóvel. Deslize para o lado.</p>
+  <div class="folhas" tabindex="0" aria-label="Páginas do livro"><img data-src="assets/f2.webp" alt="Imagem da arca de Noé"><img data-src="assets/f3.webp" alt="Texto da história, com letra grande"><img data-src="assets/f4.webp" alt="Perguntas para conversar e oração"><img data-src="assets/f5.webp" alt="Jesus caminha sobre o mar"><img data-src="assets/f6.webp" alt="Índice das histórias"></div>
+  <div class="r"><button class="sim" data-ir="nome">Próximo</button></div></div>
+
+<form class="p q" id="nome" data-v="27" novalidate><h1><label for="campo">Antes de continuar, como se chama?</label></h1>
+  <input id="campo" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="30" placeholder="O seu nome"><p class="erro" id="erro" role="alert" hidden>Escreva o seu nome para continuar.</p>
+  <div class="r"><button class="sim" type="submit">Continuar</button></div></form>
+
+<div class="p q" id="q2" data-v="32"><h1 data-t="{nome}, hoje o seu filho passa mais tempo no telemóvel do que a ouvir falar de Jesus?">Hoje, o seu filho passa mais tempo no telemóvel do que a ouvir falar de Jesus?</h1>
   <div class="r"><button class="sim" data-ir="i_sim">Sim</button><button data-ir="i_nao">Não</button></div></div>
 
-<div class="p q" id="i_sim" data-v="30"><h1>O telemóvel já lhe ensina alguma coisa todos os dias.</h1><p>Não precisa de lho tirar. Precisa de escolher o que ele vê lá dentro.</p>
+<div class="p q" id="i_sim" data-v="40"><h1 data-t="É assim em muitas casas, {nome}.">É assim em muitas casas.</h1><p>O telemóvel já lhe ensina alguma coisa todos os dias. Não precisa de lho tirar. Precisa de escolher o que ele vê lá dentro.</p>
   <div class="r"><button class="sim" data-ir="q3">Próximo</button></div></div>
-<div class="p q" id="i_nao" data-v="30"><h1>Então já fez a parte mais difícil.</h1><p>Falta dar-lhe histórias da Bíblia escritas para a idade dele, que ele perceba e peça para ouvir outra vez.</p>
+<div class="p q" id="i_nao" data-v="40"><h1 data-t="Então já fez a parte mais difícil, {nome}.">Então já fez a parte mais difícil.</h1><p>Falta dar-lhe histórias da Bíblia escritas para a idade dele, que ele perceba e peça para ouvir outra vez.</p>
   <div class="r"><button class="sim" data-ir="q3">Próximo</button></div></div>
 
-<div class="p q" id="q3" data-v="38"><h1>Acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?</h1>
-  <div class="r"><button class="sim" data-ir="m1">Sim</button><button data-ir="q3n">Não</button></div></div>
+<div class="p q" id="q3" data-v="48"><h1 data-t="{nome}, acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?">Acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?</h1>
+  <div class="r"><button class="sim" data-ir="m1" data-titulo="Boa escolha, {nome}. Veja o que outros pais nos escreveram.">Sim</button><button data-ir="q3n">Não</button></div></div>
 
-<div class="p q" id="q3n" data-v="43"><h1>É por falta de tempo para ler com ele?</h1>
+<div class="p q" id="q3n" data-v="52"><h1 data-t="É por falta de tempo para ler com ele, {nome}?">É por falta de tempo para ler com ele?</h1>
   <div class="r"><button class="sim" data-ir="i_tempo">Sim</button><button data-ir="i_texto">Não</button></div></div>
-<div class="p q" id="i_tempo" data-v="47"><h1>Bastam cinco minutos por noite.</h1><p>Uma história curta, duas perguntas para conversarem e uma oração. Depois, dormir.</p>
+<div class="p q" id="i_tempo" data-v="55"><h1>Bastam cinco minutos por noite.</h1><p>Uma história curta, duas perguntas para conversarem e uma oração. Depois, dormir.</p>
   <div class="r"><button class="sim" data-ir="m1">Próximo</button></div></div>
-<div class="p q" id="i_texto" data-v="47"><h1>Veja como uma história é contada.</h1>
+<div class="p q" id="i_texto" data-v="55"><h1>Veja como uma história é contada.</h1>
   <div class="trecho">«Passou muito tempo e as pessoas esqueceram-se de Deus. Só pensavam em fazer o mal. Mas Noé era diferente: era bom e escutava a Deus.»</div><p>Início de «A arca de Noé»</p>
   <div class="r"><button class="sim" data-ir="m1">Próximo</button></div></div>
 
-<div class="p q alto" id="m1" data-v="54"><h1>O que outros pais nos escreveram</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
+<div class="p q alto" id="m1" data-v="62"><h1 data-t="{nome}, veja o que outros pais nos escreveram.">Veja o que outros pais nos escreveram.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
   <div class="foto"><img data-src="assets/prova1.webp" width="900" height="572" alt="Conversa no WhatsApp: recebe o livro em PDF e responde «Muito obrigada», com dois corações"></div>
   <div class="r"><button class="sim" data-ir="m2">Próximo</button></div></div>
-<div class="p q alto" id="m2" data-v="61"><h1>Depois do primeiro, pedem mais.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
+<div class="p q alto" id="m2" data-v="69"><h1>Depois do primeiro, pedem mais.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
   <div class="foto"><img data-src="assets/prova2.webp" width="900" height="328" alt="Conversa no WhatsApp: «caso tenhas mais livros infantis agradeceria»"></div>
   <div class="r"><button class="sim" data-ir="m3">Próximo</button></div></div>
-<div class="p q alto" id="m3" data-v="68"><h1>«Super amei.»</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
+<div class="p q alto" id="m3" data-v="76"><h1>«Super amei.»</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
   <div class="foto"><img data-src="assets/prova3.webp" width="900" height="275" alt="Conversa no WhatsApp: «Super amei, final do mês voltarei a vos contactar»"></div>
   <div class="r"><button class="sim" data-ir="quem">Próximo</button></div></div>
 
-<div class="p q" id="quem" data-v="76"><h1>Se não for você a <span style="white-space:nowrap">falar-lhe</span> de Jesus, quem vai falar?</h1><p>Ele vai crescer a ouvir alguém. Pode ser a internet, podem ser os amigos. Pode ser você.</p>
+<div class="p q" id="quem" data-v="84"><h1 data-t="{nome}, se não for você a falar-lhe de Jesus, quem vai falar?">Se não for você a falar-lhe de Jesus, quem vai falar?</h1><p>Ele vai crescer a ouvir alguém. Pode ser a internet, podem ser os amigos. Pode ser você.</p>
   <div class="r"><button class="sim" data-ir="q4">Próximo</button></div></div>
 
-<div class="p q" id="q4" data-v="84"><h1>Se recebesse hoje uma Bíblia para ele, lia-lhe a primeira história esta noite?</h1>
-  <div class="r"><button class="sim" data-ir="dentro" data-f="Pode ler-lhe a primeira história ainda hoje.">Sim</button><button data-ir="calma" data-f="Começa quando lhe der jeito, uma história de cada vez.">Não</button></div></div>
-<div class="p q" id="calma" data-v="88"><h1>Não há pressa.</h1><p>O livro fica no seu telemóvel. Abre-o no dia em que tiver cinco minutos com ele.</p>
-  <div class="r"><button class="sim" data-ir="dentro">Próximo</button></div></div>
-
-<div class="p q alto" id="dentro" data-v="94"><h1>A Bíblia Infantil, por dentro</h1><p>40 histórias, da Criação a Jesus. Letra grande, para ler no telemóvel. Deslize para o lado.</p>
-  <div class="folhas" tabindex="0" aria-label="Páginas do livro"><img data-src="assets/f2.webp" alt="Imagem da arca de Noé"><img data-src="assets/f3.webp" alt="Texto da história, com letra grande"><img data-src="assets/f4.webp" alt="Perguntas para conversar e oração"><img data-src="assets/f5.webp" alt="Jesus caminha sobre o mar"><img data-src="assets/f6.webp" alt="Índice das histórias"></div>
+<div class="p q" id="q4" data-v="91"><h1>Se recebesse hoje uma Bíblia para ele, lia-lhe a primeira história esta noite?</h1>
+  <div class="r"><button class="sim" data-ir="oferta" data-f="Pode ler-lhe a primeira história ainda hoje.">Sim</button><button data-ir="calma" data-f="Começa quando lhe der jeito, uma história de cada vez.">Não</button></div></div>
+<div class="p q" id="calma" data-v="95"><h1 data-t="Não há pressa, {nome}.">Não há pressa.</h1><p>O livro fica no seu telemóvel. Abre-o no dia em que tiver cinco minutos com ele.</p>
   <div class="r"><button class="sim" data-ir="oferta">Próximo</button></div></div>
 
 <div class="p o" id="oferta" data-v="100">
-  <h1>Bíblia Infantil, para ler com o seu filho</h1>
+  <h1 data-t="{nome}, esta é a Bíblia para ler com o seu filho">Bíblia Infantil, para ler com o seu filho</h1>
   <p class="sub" id="frase">Pode ler-lhe a primeira história ainda hoje.</p>
-  <div class="livro"><img data-src="assets/f1.webp" width="560" height="996" alt="Capa da Bíblia Infantil"><div><div class="v">2.500 Kz</div><p>Um só pagamento.<br>Sem mensalidades.<br>Não precisa de imprimir.</p></div></div>
-  <a class="bt" data-pagar="topo">Receber a Bíblia Infantil</a>
+  <div class="livro"><img data-src="assets/f1.webp" width="560" height="996" alt="Capa da Bíblia Infantil"><div><div class="promo"><span>Promoção</span><s>6.500 Kz</s></div><div class="v" id="preco">2.500 Kz</div><p>Um só pagamento.<br>Não precisa de imprimir.</p></div></div>
+  <div class="conta promo"><span>A promoção acaba em</span><b id="relogio2">45:00</b></div>
+  <a class="bt" data-pagar="topo">Aproveitar a promoção</a>
   <p class="nota">Pagamento em kwanzas, na página da Kuenha.</p>
 
   <section><h2>O que recebe</h2><ul>
@@ -162,12 +181,12 @@ footer{font-size:14px;color:var(--s);padding:30px 0 calc(110px + env(safe-area-i
     <details><summary>Serve para a minha igreja?</summary><p>São histórias que as igrejas cristãs têm em comum. Cada uma indica a passagem da Bíblia.</p></details>
     <details><summary>É a Bíblia completa?</summary><p>Não. São 40 histórias escolhidas e recontadas para crianças. Não substitui a Bíblia da família.</p></details>
     <details><summary>Posso ler com todos os meus filhos?</summary><p>Sim. Paga uma vez e lê em família as vezes que quiser.</p></details></section>
-  <a class="bt" data-pagar="fim" style="margin-top:34px">Receber por 2.500 Kz</a>
+  <a class="bt" data-pagar="fim" style="margin-top:34px">Aproveitar a promoção</a>
   <footer>Contos Bíblicos</footer>
 </div>
 </main>
-<div class="fixo" id="fixo"><div><a class="bt" data-pagar="fixo">Receber por 2.500 Kz</a></div></div>
-<script src="config.js"></script>
-<script src="quiz.js"></script>
+<div class="fixo" id="fixo"><div><a class="bt" data-pagar="fixo">Aproveitar a promoção</a></div></div>
+<script src="config.js?v=4"></script>
+<script src="quiz.js?v=4"></script>
 </body>
 </html>
