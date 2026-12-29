@@ -117,8 +117,8 @@
     const s = Math.ceil((guardado.inicio + duracao - agora()) / 1000), t = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
     relogios.forEach(r => [...r.children].forEach((x, i) => { if (x.textContent === t[i]) return; x.textContent = t[i]; x.classList.remove('muda'); void x.offsetWidth; x.classList.add('muda'); }));
   }
-  const frase = '<span>Bíblia Infantil por ' + kz(C.preco) + '</span><span>Um só pagamento</span><span>40 histórias para ler no telemóvel</span><span>As suas respostas ficam guardadas</span>';
-  id('corre').innerHTML = frase + frase; id('preco').textContent = kz(C.preco);
+  const frase = '<span>Bíblia Infantil em promoção</span><span><s>' + kz(C.precoNormal) + '</s> por ' + kz(C.preco) + '</span><span>Um só pagamento</span><span>40 histórias para ler no telemóvel</span><span>As suas respostas ficam guardadas</span>';
+  id('corre').innerHTML = frase + frase; id('preco').textContent = kz(C.preco); id('antes').textContent = kz(C.precoNormal);
   setInterval(tic, 1000); tic();
 
   // Páginas do livro: a do meio fica de frente, as outras viram-se um pouco.
