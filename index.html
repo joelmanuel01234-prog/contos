@@ -9,184 +9,264 @@
 <meta property="og:description" content="Responda a algumas perguntas rápidas.">
 <meta property="og:image" content="https://joelmanuel01234-prog.github.io/contos/assets/partilha.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#5E0F1C">
 <link rel="icon" href="assets/icone.png">
 <link rel="preload" href="assets/lf-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/ceu.webp" as="image">
 <style>
 @font-face{font-family:LF;src:url(assets/lf-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:LF;src:url(assets/lf-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:LF;src:url(assets/lf-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--t:#17181B;--s:#5C6067;--l:#E1E3E6;--f:#F5F6F7;--c:#6E1423}
+:root{--t:#1B1618;--s:#51474A;--l:rgba(60,24,32,.13);--c:#6E1423;--e:cubic-bezier(.2,.75,.25,1);
+ --vidro:linear-gradient(165deg,rgba(255,255,255,.66),rgba(255,255,255,.4) 55%,rgba(255,255,255,.52));
+ --luz:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.42),0 22px 50px -22px rgba(70,24,34,.42),0 2px 8px rgba(70,24,34,.06)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font:400 17px/1.55 LF,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:#fff;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:#E9DED9}
+body{font:400 17px/1.55 LF,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 h1,h2,h3{font-weight:700;letter-spacing:-.018em;line-height:1.18}
 img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--c);outline-offset:3px}
 
-header{position:sticky;top:0;z-index:5;background:#fff;padding-top:env(safe-area-inset-top)}
-header b{display:block;max-width:520px;margin:0 auto;padding:15px 24px 13px;font-size:15px;font-weight:700;letter-spacing:-.01em}
-.faixa{display:flex;align-items:stretch;background:var(--c);color:#fff;font-size:14px;font-weight:600;line-height:36px;height:36px;overflow:hidden}
-.corre{flex:1;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px);mask-image:linear-gradient(90deg,transparent,#000 18px)}
-.corre div{display:inline-flex;white-space:nowrap;animation:corre 16s linear infinite;will-change:transform}
-.corre span{padding-right:38px}.corre s{opacity:.72;font-weight:400}
+/* O céu, em duas camadas que andam devagar em sentidos opostos */
+.ceu{position:fixed;inset:-6%;z-index:-1;overflow:hidden;background:#E3D6D0 url(assets/ceu.webp) center/cover;animation:ceu 46s ease-in-out infinite alternate;will-change:transform}
+.ceu::after{content:"";position:absolute;inset:0;background:inherit;-webkit-mask-image:linear-gradient(transparent 44%,#000 72%);mask-image:linear-gradient(transparent 44%,#000 72%);animation:nuvens 38s ease-in-out infinite alternate}
+.ceu::before{content:"";position:absolute;z-index:1;left:-10%;top:4%;width:90%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,248,236,.95),rgba(255,246,236,0));animation:sol 9s ease-in-out infinite alternate}
+@keyframes ceu{to{transform:scale(1.07) translate(1.5%,-1.5%)}}
+@keyframes nuvens{from{transform:scale(1.12) translateX(-3%)}to{transform:scale(1.12) translateX(3.5%)}}
+@keyframes sol{from{opacity:.35;transform:scale(.9)}to{opacity:.9;transform:scale(1.12)}}
+
+.vidro{position:relative;background:var(--vidro);border-radius:24px;box-shadow:var(--luz);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.leve .vidro,.leve header,.leve .fixo{-webkit-backdrop-filter:none;backdrop-filter:none}
+.leve .vidro{background:linear-gradient(165deg,rgba(255,255,255,.8),rgba(255,255,255,.62))}
+.leve header,.leve .fixo{background:rgba(247,241,238,.95)}
+.leve .ceu,.leve .ceu::after,.leve .ceu::before{animation:none}
+
+/* Abertura */
+.abre{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#E3D6D0 url(assets/ceu.webp) center/cover;animation:some .5s 7s forwards}
+.abre>div{width:236px;padding:34px 26px 28px;text-align:center;animation:sobe .6s var(--e) both}
+.abre svg{display:block;width:58px;margin:0 auto 14px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.abre path{stroke-dasharray:1;stroke-dashoffset:1;animation:risca 1s .1s ease-out forwards}.abre path:nth-child(2){animation-delay:.3s}.abre path:nth-child(3){animation-delay:.5s}
+.abre b{font-size:18px;letter-spacing:-.01em}
+.abre i{display:block;height:3px;margin-top:20px;border-radius:3px;background:rgba(110,20,35,.14);overflow:hidden}
+.abre i::after{content:"";display:block;height:100%;border-radius:3px;background:var(--c);transform:scaleX(var(--k,0));transform-origin:0 50%;transition:transform .35s ease-out}
+.abre.fim{animation:some .45s forwards;pointer-events:none}.abre.fim>div{animation:foge .45s forwards}
+@keyframes risca{to{stroke-dashoffset:0}}
+@keyframes some{to{opacity:0;visibility:hidden}}
+@keyframes foge{to{opacity:0;transform:scale(1.06)}}
+@keyframes sobe{from{opacity:0;transform:translateY(16px) scale(.97)}}
+
+/* A abrir o livro, antes da oferta */
+.anel{position:fixed;inset:0;z-index:15;display:none;place-items:center;padding:24px}.anel.on{display:grid}
+.anel>div{width:min(320px,100%);padding:34px 26px 30px;text-align:center;animation:sobe .45s var(--e) both}
+.anel.fim{animation:some .35s forwards}
+.anel .roda{position:relative;width:112px;height:112px;margin:0 auto 20px}
+.anel svg{width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:5}
+.anel circle{stroke:rgba(110,20,35,.13)}.anel circle+circle{stroke:var(--c);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k,0))}
+.anel .roda b{position:absolute;inset:0;display:grid;place-items:center;font-size:25px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.anel p{font-size:18px;font-weight:600;line-height:1.35}
+
+header{position:sticky;top:0;z-index:5;background:rgba(251,246,243,.9);padding-top:env(safe-area-inset-top);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 rgba(255,255,255,.7),0 10px 30px -18px rgba(70,24,34,.4)}
+header b{display:block;max-width:520px;margin:0 auto;padding:13px 24px 11px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.faixa{display:flex;align-items:stretch;background:linear-gradient(90deg,#5E0F1C,#7B1829);color:#fff;font-size:14px;font-weight:600;line-height:36px;height:36px;overflow:hidden}
+.corre{flex:1;overflow:hidden;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+.corre div{display:inline-flex;white-space:nowrap;animation:corre 20s linear infinite;will-change:transform}
+.corre span{padding-right:38px}
 @keyframes corre{to{transform:translateX(-50%)}}
-.falta{flex:none;background:#4E0C17;padding:0 14px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
-.barra{height:3px;background:var(--l)}
-.barra i{display:block;height:100%;width:0;background:var(--c);transition:width .35s ease}
+.falta{flex:none;background:rgba(0,0,0,.24);padding:0 14px;font-size:16px;font-weight:700;min-width:78px;text-align:center}
+.num{display:inline-flex;overflow:hidden;font-variant-numeric:tabular-nums}.num span{display:block}.num span.muda{animation:muda .32s var(--e)}
+@keyframes muda{from{transform:translateY(-70%);opacity:0}}
+.barra{height:3px;background:rgba(110,20,35,.12);overflow:hidden}
+.barra i{position:relative;display:block;height:100%;width:0;background:var(--c);border-radius:0 3px 3px 0;transition:width .7s var(--e);overflow:hidden}
+.barra i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:brilho 2.8s ease-in-out infinite}
+@keyframes brilho{45%,to{transform:translateX(100%)}}
 
-main{max-width:520px;margin:0 auto;padding:0 24px}
+main{max-width:520px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;min-height:calc(100dvh - 88px)}
 .p{display:none}
-.p.on{display:block;animation:e .22s ease-out}
-@keyframes e{from{opacity:0;transform:translateX(12px)}}
-.q{padding:min(11dvh,92px) 0 40px}
-.q h1{font-size:clamp(28px,8.2vw,36px)}
+.p.on{display:block}
+.q{margin:auto 0;padding:32px 22px 24px;overflow:hidden;background:var(--vidro);border-radius:26px}
+.q.on{animation:entra .5s var(--e)}.tras .q.on{animation-name:entraT}
+.q.sai{animation:sai .2s ease-in forwards}.tras .q.sai{animation-name:saiT}
+@keyframes entra{from{opacity:0;transform:translateX(38px) scale(.97)}}@keyframes entraT{from{opacity:0;transform:translateX(-38px) scale(.97)}}
+@keyframes sai{to{opacity:0;transform:translateX(-34px) scale(.97)}}@keyframes saiT{to{opacity:0;transform:translateX(34px) scale(.97)}}
+.q::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.75) 50%,transparent 62%);transform:translateX(-110%)}
+.q.on::before{animation:passa 1.1s .18s ease-out}
+@keyframes passa{to{transform:translateX(110%)}}
+.q h1{font-size:clamp(27px,7.8vw,35px)}
+.w{display:inline-block;animation:w .5s calc(var(--i)*28ms + 90ms) var(--e) both}
+@keyframes w{from{opacity:0;transform:translateY(.5em)}}
 .q p{margin-top:14px;color:var(--s);font-size:18px}
-.r{display:grid;gap:12px;margin-top:34px}
-.r button,.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:12px 20px;border-radius:8px;font-size:19px;font-weight:600;line-height:1.2}
-.r button{border:1.5px solid #C9CCD1;background:#fff}
-.r button.sim,.bt{background:var(--c);border-color:var(--c);color:#fff;text-decoration:none;text-align:center}
-.alto{padding-top:34px}.alto .foto,.alto .folhas{margin-top:20px}.alto .r{margin-top:26px}
-.r button:active,.bt:active{opacity:.82}
-.r button.ok{box-shadow:0 0 0 3px rgba(110,20,35,.22)}
-.r button:not(.sim).ok{border-color:var(--c);background:#FBF5F6}
+.on>p,.on>.r>*,.on>.foto,.on>.folhas,.on>.trecho,.on>input{animation:sobe .5s .24s var(--e) both}.on>.r>*{animation-delay:.32s}.on>.r>*+*{animation-delay:.4s}
+.r{display:grid;gap:12px;margin-top:30px}
+.r button,.bt{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:12px 20px;border-radius:16px;font-size:19px;font-weight:600;line-height:1.2;transition:transform .16s,box-shadow .2s,background .2s}
+.r button{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(110,20,35,.2),inset 0 1px 0 #fff}
+.r button.sim,.bt{background:linear-gradient(180deg,#8A1D31,#64101F);color:#fff;text-decoration:none;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 26px -12px rgba(110,20,35,.7)}
+.r button:active,.bt:active{transform:scale(.97)}
+.r button svg{width:0;height:20px;margin-left:0;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:width .18s,margin .18s}
+.r button svg path{stroke-dasharray:1;stroke-dashoffset:1}
+.r button.ok svg{width:22px;margin-left:10px}.r button.ok svg path{animation:risca .26s .06s forwards}
+.r button:not(.sim).ok{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.bt::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-120%);animation:reflexo 4.6s ease-in-out infinite}
+@keyframes reflexo{0%,62%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
 
-#nome input{width:100%;margin-top:28px;height:62px;padding:0 18px;border:1.5px solid #8F949B;border-radius:8px;background:#fff;color:var(--t);font:600 20px LF,sans-serif;-webkit-appearance:none}
-#nome input::placeholder{color:#8F949B;font-weight:400}#nome input:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(110,20,35,.16)}
-#nome .erro{color:var(--c);font-size:16px;font-weight:600;margin-top:10px}#nome .r{margin-top:14px}
-.foto{margin:26px -24px 0;background:var(--f);padding:22px 24px;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
-.foto img{width:100%;border-radius:6px}
-.trecho{margin-top:26px;border-left:3px solid var(--c);padding-left:18px;font-size:19px;line-height:1.6}
+#nome input{width:100%;margin-top:26px;height:62px;padding:0 18px;border:0;border-radius:16px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(110,20,35,.28);color:var(--t);font:600 20px LF,sans-serif;-webkit-appearance:none;transition:box-shadow .2s,background .2s}
+#nome input::placeholder{color:#75696C;font-weight:400}#nome input:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--c),0 0 0 5px rgba(110,20,35,.12)}
+#nome .erro{color:var(--c);font-size:16px;font-weight:600;margin-top:10px;animation:treme .35s}#nome .r{margin-top:14px}
+@keyframes treme{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+
+/* Imagens: um brilho enquanto chegam, depois aparecem */
+.foto img,.folhas img,.msg img{opacity:0;transition:opacity .45s}.foto img.ok,.folhas img.ok,.msg img.ok{opacity:1}
+.foto,.folhas span,.msg span{background:linear-gradient(100deg,rgba(255,255,255,.35) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.35) 70%) 0 0/220% 100%;animation:espera 1.3s linear infinite}
+.foto:has(.ok),.folhas span:has(.ok),.msg span:has(.ok){background:rgba(255,255,255,.4)}
+@keyframes espera{from{background-position:110% 0}to{background-position:-110% 0}}
+.foto{margin-top:20px;padding:8px;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 14px 30px -18px rgba(70,24,34,.5)}
+.foto img{width:100%;border-radius:12px}
+.on>.foto{animation:chega .55s .3s var(--e) both}
+@keyframes chega{from{opacity:0;transform:translateY(22px) scale(.92);transform-origin:0 100%}}
+.trecho{margin-top:24px;border-left:3px solid var(--c);padding-left:18px;font-size:19px;line-height:1.6}
 .trecho+p{font-size:15px;margin-top:12px}
 
-.folhas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:26px -24px 0;padding:0 24px 6px;scrollbar-width:none}
+.folhas{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -22px 0;padding:10px calc(50% - clamp(140px,(100dvh - 420px)*.5625,210px)/2) 18px;scrollbar-width:none;perspective:900px}
 .folhas::-webkit-scrollbar{display:none}
-.folhas img{flex:none;width:53%;aspect-ratio:9/16;border:1px solid var(--l);border-radius:8px;scroll-snap-align:center;background:var(--f)}
+.folhas span{flex:none;width:210px;max-width:clamp(140px,calc((100dvh - 420px)*.5625),210px);aspect-ratio:9/16;border-radius:16px;overflow:hidden;scroll-snap-align:center;box-shadow:0 18px 34px -18px rgba(70,24,34,.65),0 0 0 1px rgba(255,255,255,.8);transform:rotateY(calc(var(--x,0)*-24deg)) scale(calc(1 - var(--a,0)*.12));will-change:transform}
+.folhas img{width:100%;height:100%;object-fit:cover}
+.alto{padding-top:24px}.alto h1{font-size:clamp(23px,6.5vw,30px)}.alto p{margin-top:10px;font-size:17px}.alto .r{margin-top:20px}.q.alto{margin:18px 0 auto}
 
-.o{padding:30px 0 0}
-.o h1{font-size:clamp(28px,8.2vw,36px)}
-.o .sub{margin-top:12px;color:var(--s);font-size:18px}
-.livro{display:flex;gap:20px;align-items:center;margin-top:28px}
-.livro img{width:42%;flex:none;border-radius:8px;border:1px solid var(--l)}
-.livro s{color:var(--s);font-size:20px}.livro .promo span{display:block;width:max-content;font-size:13px;font-weight:600;line-height:1;color:#fff;background:var(--c);padding:6px 9px;border-radius:4px;margin-bottom:10px}
-.conta{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:13px 18px;border:1px solid var(--l);border-radius:8px;background:var(--f);font-weight:600}.conta b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--c);line-height:1.1}.conta+.bt{margin-top:12px}
-.acabou .promo{display:none}
-.livro .v{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.o{padding:18px 0 0}
+.o>.vidro{padding:26px 22px;margin-top:14px}.o>.vidro:first-child{margin-top:0}
+.o h1{font-size:clamp(27px,7.8vw,35px)}
+.o .sub{margin-top:10px;color:var(--s);font-size:18px}
+.livro{display:flex;gap:20px;align-items:center;margin-top:24px}
+.tele{flex:none;width:45%;padding:6px;border-radius:26px;background:linear-gradient(150deg,#3A3134,#120C0E);box-shadow:0 26px 40px -20px rgba(50,14,22,.75),inset 0 0 0 1px rgba(255,255,255,.25);animation:flutua 5.5s ease-in-out infinite alternate}
+.tele div{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#fff}
+.tele img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateX(100%);transition:transform .65s var(--e)}
+.tele img.on{transform:none}.tele img.foi{transform:translateX(-30%);filter:brightness(.8)}.tele img.on{z-index:1}
+@keyframes flutua{from{transform:translateY(5px) rotate(-1.4deg)}to{transform:translateY(-7px) rotate(.6deg)}}
+.livro .v{white-space:nowrap;font-size:clamp(26px,9.2vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .livro .v+p{color:var(--s);font-size:16px;margin-top:8px;line-height:1.45}
-.o .bt{margin-top:24px}
+.livro .v small{display:block;white-space:normal;font-size:14.5px;font-weight:600;letter-spacing:0;color:var(--c);margin-top:6px;line-height:1.3}
+.conta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding:13px 18px;border-radius:16px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);font-weight:600;font-size:16px;line-height:1.3}.conta b{flex:none;font-size:26px;letter-spacing:-.02em;color:var(--c);line-height:1.1}.conta+.bt{margin-top:12px}
 .fixo .bt{margin:0}
 .nota{font-size:14.5px;color:var(--s);margin-top:12px;text-align:center}
-.o section{border-top:1px solid var(--l);margin-top:34px;padding-top:30px}
 .o h2{font-size:22px;margin-bottom:16px}
 .o ul,.o ol{list-style:none;display:grid;gap:12px}
-.o ul li{padding-left:26px;position:relative}
-.o ul li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:6px;border-left:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(-45deg)}
-.o ol{counter-reset:n}.o ol li{counter-increment:n;padding-left:26px;position:relative}
-.o ol li::before{content:counter(n) ".";position:absolute;left:0;font-weight:700;color:var(--c)}
+.o ul li{padding-left:32px;position:relative}
+.o ul li svg{position:absolute;left:0;top:.2em;width:20px;height:20px;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.o ol{counter-reset:n}.o ol li{counter-increment:n;padding-left:38px;position:relative}
+.o ol li::before{content:counter(n);position:absolute;left:0;top:.05em;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;background:var(--c)}
 .o section p{color:var(--s)}
-.msg{display:grid;gap:12px;margin-bottom:12px}.msg img{border-radius:6px;border:1px solid var(--l)}
-details{border-top:1px solid var(--l)}details:last-child{border-bottom:1px solid var(--l)}
-summary{padding:16px 28px 16px 0;font-weight:600;cursor:pointer;list-style:none;position:relative}
+.msg{display:grid;gap:12px;margin-bottom:12px}.msg span{display:block;border-radius:12px;overflow:hidden}
+.mexe section{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .7s var(--e)}.mexe section.ver{opacity:1;transform:none}
+.mexe li svg path{stroke-dasharray:1;stroke-dashoffset:1}.mexe .ver li svg path{animation:risca .35s calc(var(--n)*120ms + 250ms) ease-out forwards}
+.mexe ol li{opacity:0}.mexe .ver ol li{animation:sobe .5s calc(var(--n)*140ms + 200ms) var(--e) both;opacity:1}
+details{border-top:1px solid var(--l)}
+summary{padding:16px 34px 16px 0;font-weight:600;cursor:pointer;list-style:none;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;font-weight:400;color:var(--s)}details[open] summary::after{content:"–"}
-details p{padding:0 0 18px}
-footer{font-size:14px;color:var(--s);padding:30px 0 calc(110px + env(safe-area-inset-bottom))}
-.fixo{position:fixed;z-index:6;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--l);transform:translateY(110%);transition:transform .25s}
-.fixo.on{transform:none}.fixo div{max-width:520px;margin:0 auto;padding:10px 24px calc(12px + env(safe-area-inset-bottom))}.fixo .bt{min-height:54px;font-size:18px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(45deg);transition:transform .25s}details[open] summary::after{transform:translateY(4px) rotate(-135deg)}
+details[open] p{animation:sobe .35s var(--e)}details p{padding:0 0 18px}
+footer{font-size:14px;color:var(--s);padding:26px 6px calc(110px + env(safe-area-inset-bottom))}
+.fixo{position:fixed;z-index:6;left:0;right:0;bottom:0;background:rgba(251,246,243,.88);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 -1px 0 rgba(255,255,255,.75),0 -14px 30px -20px rgba(70,24,34,.5);transform:translateY(110%);transition:transform .4s var(--e)}
+.fixo.on{transform:none}.fixo div{max-width:520px;margin:0 auto;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}.fixo .bt{min-height:56px;font-size:18px}
+.volta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:4px 6px 4px 18px;border-radius:16px;font-weight:600;font-size:16px;animation:sobe .5s .3s var(--e) both}
+.volta button{color:var(--c);font-weight:700;padding:10px 12px}.volta[hidden]{display:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vidro{background:rgba(255,255,255,.84)}header,.fixo{background:rgba(247,241,238,.96)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.abre{display:none}.mexe section,.mexe ol li{opacity:1;transform:none}.r button svg path,.mexe li svg path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div class="ceu" aria-hidden="true"></div>
+<div class="abre" id="abre" role="status" aria-label="A carregar"><div class="vidro"><svg viewBox="0 0 48 40" aria-hidden="true"><path pathLength="1" d="M24 8C19 4 12 3 4 4v28c8-1 15 0 20 4"/><path pathLength="1" d="M24 8c5-4 12-5 20-4v28c-8-1-15 0-20 4"/><path pathLength="1" d="M24 8v28"/></svg><b>Contos Bíblicos</b><i></i></div></div>
+<div class="anel" id="anel" role="status"><div class="vidro"><div class="roda"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle cx="30" cy="30" r="26" pathLength="1"/></svg><b id="anelN">0%</b></div><p id="anelT">A abrir a Bíblia Infantil</p></div></div>
 <header>
-  <div class="faixa" id="faixa"><div class="corre" aria-hidden="true"><div id="corre"></div></div><div class="falta" role="timer" aria-label="Tempo que falta para a promoção acabar"><span id="relogio1">45:00</span></div></div>
+  <div class="faixa" id="faixa"><div class="corre" aria-hidden="true"><div id="corre"></div></div><div class="falta" role="timer" aria-label="Tempo que as suas respostas ficam guardadas"><span class="num" id="relogio1">45:00</span></div></div>
   <b>Contos Bíblicos</b><div class="barra" aria-hidden="true"><i id="prog"></i></div></header>
 <main id="app">
+<div class="volta vidro" id="volta" hidden><span>Continua onde ficou.</span><button id="recomeca">Começar de novo</button></div>
 
-<div class="p q on" id="q1" data-v="8"><h1>Quer que o seu filho cresça mais perto de Jesus?</h1>
+<div class="p q vidro on" id="q1" data-v="8"><h1>Quer que o seu filho cresça mais perto de Jesus?</h1>
   <div class="r"><button class="sim" data-ir="dentro">Sim</button><button data-ir="q1n">Não</button></div></div>
 
-<div class="p q" id="q1n" data-v="12"><h1>E se um dia ele lhe perguntar quem é Jesus, gostava de saber explicar-lhe?</h1>
+<div class="p q vidro" id="q1n" data-v="12"><h1>E se um dia ele lhe perguntar quem é Jesus, gostava de saber explicar-lhe?</h1>
   <div class="r"><button class="sim" data-ir="dentro">Sim</button><button data-ir="fica">Não</button></div></div>
 
-<div class="p q" id="fica" data-v="16"><h1>Obrigado pela sua resposta.</h1><p>Talvez ainda não seja o momento. Se mudar de ideias, pode ver o livro que fizemos para os pais que querem começar.</p>
+<div class="p q vidro" id="fica" data-v="16"><h1>Obrigado pela sua resposta.</h1><p>Talvez ainda não seja o momento. Se mudar de ideias, pode ver o livro que fizemos para os pais que querem começar.</p>
   <div class="r"><button class="sim" data-ir="dentro">Ver o livro</button></div></div>
 
-<div class="p q alto" id="dentro" data-v="22"><h1>A Bíblia Infantil, por dentro</h1><p>40 histórias, da Criação a Jesus. Letra grande, para ler no telemóvel. Deslize para o lado.</p>
-  <div class="folhas" tabindex="0" aria-label="Páginas do livro"><img data-src="assets/f2.webp" alt="Imagem da arca de Noé"><img data-src="assets/f3.webp" alt="Texto da história, com letra grande"><img data-src="assets/f4.webp" alt="Perguntas para conversar e oração"><img data-src="assets/f5.webp" alt="Jesus caminha sobre o mar"><img data-src="assets/f6.webp" alt="Índice das histórias"></div>
+<div class="p q alto vidro" id="dentro" data-v="22"><h1>A Bíblia Infantil, por dentro</h1><p>40 histórias, da Criação a Jesus. Deslize para o lado.</p>
+  <div class="folhas" tabindex="0" aria-label="Páginas do livro"><span><img data-src="assets/f2.webp" alt="Imagem da arca de Noé"></span><span><img data-src="assets/f3.webp" alt="Texto da história, com letra grande"></span><span><img data-src="assets/f4.webp" alt="Perguntas para conversar e oração"></span><span><img data-src="assets/f5.webp" alt="Jesus caminha sobre o mar"></span><span><img data-src="assets/f6.webp" alt="Índice das histórias"></span></div>
   <div class="r"><button class="sim" data-ir="nome">Próximo</button></div></div>
 
-<form class="p q" id="nome" data-v="27" novalidate><h1><label for="campo">Antes de continuar, como se chama?</label></h1>
+<form class="p q vidro" id="nome" data-v="27" novalidate><h1><label for="campo">Antes de continuar, como se chama?</label></h1>
   <input id="campo" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="30" placeholder="O seu nome"><p class="erro" id="erro" role="alert" hidden>Escreva o seu nome para continuar.</p>
   <div class="r"><button class="sim" type="submit">Continuar</button></div></form>
 
-<div class="p q" id="q2" data-v="32"><h1 data-t="{nome}, hoje o seu filho passa mais tempo no telemóvel do que a ouvir falar de Jesus?">Hoje, o seu filho passa mais tempo no telemóvel do que a ouvir falar de Jesus?</h1>
+<div class="p q vidro" id="q2" data-v="32"><h1 data-t="{nome}, hoje o seu filho passa mais tempo no telemóvel do que a ouvir falar de Jesus?">Hoje, o seu filho passa mais tempo no telemóvel do que a ouvir falar de Jesus?</h1>
   <div class="r"><button class="sim" data-ir="i_sim">Sim</button><button data-ir="i_nao">Não</button></div></div>
 
-<div class="p q" id="i_sim" data-v="40"><h1 data-t="É assim em muitas casas, {nome}.">É assim em muitas casas.</h1><p>O telemóvel já lhe ensina alguma coisa todos os dias. Não precisa de lho tirar. Precisa de escolher o que ele vê lá dentro.</p>
+<div class="p q vidro" id="i_sim" data-v="40"><h1 data-t="É assim em muitas casas, {nome}.">É assim em muitas casas.</h1><p>O telemóvel já lhe ensina alguma coisa todos os dias. Não precisa de lho tirar. Precisa de escolher o que ele vê lá dentro.</p>
   <div class="r"><button class="sim" data-ir="q3">Próximo</button></div></div>
-<div class="p q" id="i_nao" data-v="40"><h1 data-t="Então já fez a parte mais difícil, {nome}.">Então já fez a parte mais difícil.</h1><p>Falta dar-lhe histórias da Bíblia escritas para a idade dele, que ele perceba e peça para ouvir outra vez.</p>
+<div class="p q vidro" id="i_nao" data-v="40"><h1 data-t="Então já fez a parte mais difícil, {nome}.">Então já fez a parte mais difícil.</h1><p>Falta dar-lhe histórias da Bíblia escritas para a idade dele, que ele perceba e peça para ouvir outra vez.</p>
   <div class="r"><button class="sim" data-ir="q3">Próximo</button></div></div>
 
-<div class="p q" id="q3" data-v="48"><h1 data-t="{nome}, acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?">Acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?</h1>
+<div class="p q vidro" id="q3" data-v="48"><h1 data-t="{nome}, acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?">Acha que uma Bíblia escrita para crianças o aproximava mais de Jesus?</h1>
   <div class="r"><button class="sim" data-ir="m1" data-titulo="Boa escolha, {nome}. Veja o que outros pais nos escreveram.">Sim</button><button data-ir="q3n">Não</button></div></div>
 
-<div class="p q" id="q3n" data-v="52"><h1 data-t="É por falta de tempo para ler com ele, {nome}?">É por falta de tempo para ler com ele?</h1>
+<div class="p q vidro" id="q3n" data-v="52"><h1 data-t="É por falta de tempo para ler com ele, {nome}?">É por falta de tempo para ler com ele?</h1>
   <div class="r"><button class="sim" data-ir="i_tempo">Sim</button><button data-ir="i_texto">Não</button></div></div>
-<div class="p q" id="i_tempo" data-v="55"><h1>Bastam cinco minutos por noite.</h1><p>Uma história curta, duas perguntas para conversarem e uma oração. Depois, dormir.</p>
+<div class="p q vidro" id="i_tempo" data-v="55"><h1>Bastam cinco minutos por noite.</h1><p>Uma história curta, duas perguntas para conversarem e uma oração. Depois, dormir.</p>
   <div class="r"><button class="sim" data-ir="m1">Próximo</button></div></div>
-<div class="p q" id="i_texto" data-v="55"><h1>Veja como uma história é contada.</h1>
+<div class="p q vidro" id="i_texto" data-v="55"><h1>Veja como uma história é contada.</h1>
   <div class="trecho">«Passou muito tempo e as pessoas esqueceram-se de Deus. Só pensavam em fazer o mal. Mas Noé era diferente: era bom e escutava a Deus.»</div><p>Início de «A arca de Noé»</p>
   <div class="r"><button class="sim" data-ir="m1">Próximo</button></div></div>
 
-<div class="p q alto" id="m1" data-v="62"><h1 data-t="{nome}, veja o que outros pais nos escreveram.">Veja o que outros pais nos escreveram.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
+<div class="p q alto vidro" id="m1" data-v="62"><h1 data-t="{nome}, veja o que outros pais nos escreveram.">Veja o que outros pais nos escreveram.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
   <div class="foto"><img data-src="assets/prova1.webp" width="900" height="572" alt="Conversa no WhatsApp: recebe o livro em PDF e responde «Muito obrigada», com dois corações"></div>
   <div class="r"><button class="sim" data-ir="m2">Próximo</button></div></div>
-<div class="p q alto" id="m2" data-v="69"><h1>Depois do primeiro, pedem mais.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
+<div class="p q alto vidro" id="m2" data-v="69"><h1>Depois do primeiro, pedem mais.</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
   <div class="foto"><img data-src="assets/prova2.webp" width="900" height="328" alt="Conversa no WhatsApp: «caso tenhas mais livros infantis agradeceria»"></div>
   <div class="r"><button class="sim" data-ir="m3">Próximo</button></div></div>
-<div class="p q alto" id="m3" data-v="76"><h1>«Super amei.»</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
+<div class="p q alto vidro" id="m3" data-v="76"><h1>«Super amei.»</h1><p>Mensagens de quem já recebeu os nossos livros.</p>
   <div class="foto"><img data-src="assets/prova3.webp" width="900" height="275" alt="Conversa no WhatsApp: «Super amei, final do mês voltarei a vos contactar»"></div>
   <div class="r"><button class="sim" data-ir="quem">Próximo</button></div></div>
 
-<div class="p q" id="quem" data-v="84"><h1 data-t="{nome}, se não for você a falar-lhe de Jesus, quem vai falar?">Se não for você a falar-lhe de Jesus, quem vai falar?</h1><p>Ele vai crescer a ouvir alguém. Pode ser a internet, podem ser os amigos. Pode ser você.</p>
+<div class="p q vidro" id="quem" data-v="84"><h1 data-t="{nome}, se não for você a falar-lhe de Jesus, quem vai falar?">Se não for você a falar-lhe de Jesus, quem vai falar?</h1><p>Ele vai crescer a ouvir alguém. Pode ser a internet, podem ser os amigos. Pode ser você.</p>
   <div class="r"><button class="sim" data-ir="q4">Próximo</button></div></div>
 
-<div class="p q" id="q4" data-v="91"><h1>Se recebesse hoje uma Bíblia para ele, lia-lhe a primeira história esta noite?</h1>
+<div class="p q vidro" id="q4" data-v="91"><h1>Se recebesse hoje uma Bíblia para ele, lia-lhe a primeira história esta noite?</h1>
   <div class="r"><button class="sim" data-ir="oferta" data-f="Pode ler-lhe a primeira história ainda hoje.">Sim</button><button data-ir="calma" data-f="Começa quando lhe der jeito, uma história de cada vez.">Não</button></div></div>
-<div class="p q" id="calma" data-v="95"><h1 data-t="Não há pressa, {nome}.">Não há pressa.</h1><p>O livro fica no seu telemóvel. Abre-o no dia em que tiver cinco minutos com ele.</p>
+<div class="p q vidro" id="calma" data-v="95"><h1 data-t="Não há pressa, {nome}.">Não há pressa.</h1><p>O livro fica no seu telemóvel. Abre-o no dia em que tiver cinco minutos com ele.</p>
   <div class="r"><button class="sim" data-ir="oferta">Próximo</button></div></div>
 
 <div class="p o" id="oferta" data-v="100">
-  <h1 data-t="{nome}, esta é a Bíblia para ler com o seu filho">Bíblia Infantil, para ler com o seu filho</h1>
+  <div class="vidro"><h1 data-t="{nome}, esta é a Bíblia para ler com o seu filho">Bíblia Infantil, para ler com o seu filho</h1>
   <p class="sub" id="frase">Pode ler-lhe a primeira história ainda hoje.</p>
-  <div class="livro"><img data-src="assets/f1.webp" width="560" height="996" alt="Capa da Bíblia Infantil"><div><div class="promo"><span>Promoção</span><s>6.500 Kz</s></div><div class="v" id="preco">2.500 Kz</div><p>Um só pagamento.<br>Não precisa de imprimir.</p></div></div>
-  <div class="conta promo"><span>A promoção acaba em</span><b id="relogio2">45:00</b></div>
-  <a class="bt" data-pagar="topo">Aproveitar a promoção</a>
-  <p class="nota">Pagamento em kwanzas, na página da Kuenha.</p>
+  <div class="livro"><div class="tele" role="img" aria-label="A Bíblia Infantil aberta num telemóvel"><div id="ecra"><img class="on" data-src="assets/f1.webp" alt=""><img data-src="assets/f2.webp" alt=""><img data-src="assets/f3.webp" alt=""><img data-src="assets/f4.webp" alt=""><img data-src="assets/f5.webp" alt=""></div></div><div><div class="v"><span id="preco">2.500 Kz</span><small>40 histórias, menos de 63 Kz cada uma</small></div><p>Um só pagamento.<br>Não precisa de imprimir.</p></div></div>
+  <div class="conta"><span>Guardamos as suas respostas por</span><b class="num" id="relogio2">45:00</b></div>
+  <a class="bt" data-pagar="topo">Quero a Bíblia Infantil</a>
+  <p class="nota">Pagamento em kwanzas, na página da Kuenha.</p></div>
 
-  <section><h2>O que recebe</h2><ul>
-    <li>40 histórias da Bíblia, da Criação aos primeiros cristãos</li>
-    <li>Uma imagem de página inteira em cada história</li>
-    <li>Duas perguntas por história, para conversarem</li>
-    <li>40 orações curtas</li>
-    <li>A passagem da Bíblia de cada história, para a lerem na vossa</li></ul></section>
-  <section><h2>Como recebe</h2><ol>
-    <li>Toque no botão e escreva o seu nome, e-mail e telefone.</li><li>Faça o pagamento em kwanzas.</li><li>Receba o acesso e abra o livro no telemóvel.</li></ol></section>
-  <section><h2>Mensagens de pais</h2><div class="msg"><img data-src="assets/prova3.webp" width="900" height="275" alt="«Super amei, final do mês voltarei a vos contactar»"><img data-src="assets/prova2.webp" width="900" height="328" alt="«caso tenhas mais livros infantis agradeceria»"></div><p style="font-size:15px">Sobre outros livros da mesma coleção.</p></section>
-  <section><h2>Se não gostar</h2><p>Pode pedir o reembolso em refund.kuenha.com nos 7 dias a seguir à compra. A Kuenha desconta 10% para os custos do pagamento.</p></section>
-  <section><h2>Perguntas frequentes</h2>
+  <section class="vidro"><h2>O que recebe</h2><ul>
+    <li style="--n:0"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg>40 histórias da Bíblia, da Criação aos primeiros cristãos</li>
+    <li style="--n:1"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg>Uma imagem de página inteira em cada história</li>
+    <li style="--n:2"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg>Duas perguntas por história, para conversarem</li>
+    <li style="--n:3"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg>40 orações curtas</li>
+    <li style="--n:4"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg>A passagem da Bíblia de cada história, para a lerem na vossa</li></ul></section>
+  <section class="vidro"><h2>Como recebe</h2><ol>
+    <li style="--n:0">Toque no botão e escreva o seu nome, e-mail e telefone.</li><li style="--n:1">Faça o pagamento em kwanzas.</li><li style="--n:2">Receba o acesso e abra o livro no telemóvel.</li></ol></section>
+  <section class="vidro"><h2>Mensagens de pais</h2><div class="msg"><span><img data-src="assets/prova3.webp" width="900" height="275" alt="«Super amei, final do mês voltarei a vos contactar»"></span><span><img data-src="assets/prova2.webp" width="900" height="328" alt="«caso tenhas mais livros infantis agradeceria»"></span></div><p style="font-size:15px">Sobre outros livros da mesma coleção.</p></section>
+  <section class="vidro"><h2>Se não gostar</h2><p>Pode pedir o reembolso em refund.kuenha.com nos 7 dias a seguir à compra. A Kuenha desconta 10% para os custos do pagamento.</p></section>
+  <section class="vidro"><h2>Perguntas frequentes</h2>
     <details><summary>Preciso de imprimir?</summary><p>Não. O livro foi feito para o ecrã do telemóvel.</p></details>
     <details><summary>O meu filho ainda não sabe ler. Serve?</summary><p>Serve. Leia você em voz alta e deixe-o ver as imagens.</p></details>
     <details><summary>Serve para a minha igreja?</summary><p>São histórias que as igrejas cristãs têm em comum. Cada uma indica a passagem da Bíblia.</p></details>
     <details><summary>É a Bíblia completa?</summary><p>Não. São 40 histórias escolhidas e recontadas para crianças. Não substitui a Bíblia da família.</p></details>
     <details><summary>Posso ler com todos os meus filhos?</summary><p>Sim. Paga uma vez e lê em família as vezes que quiser.</p></details></section>
-  <a class="bt" data-pagar="fim" style="margin-top:34px">Aproveitar a promoção</a>
+  <a class="bt" data-pagar="fim" style="margin-top:20px">Quero a Bíblia Infantil</a>
   <footer>Contos Bíblicos</footer>
 </div>
 </main>
-<div class="fixo" id="fixo"><div><a class="bt" data-pagar="fixo">Aproveitar a promoção</a></div></div>
-<script src="config.js?v=5"></script>
-<script src="quiz.js?v=5"></script>
+<div class="fixo" id="fixo"><div><a class="bt" data-pagar="fixo">Quero a Bíblia Infantil</a></div></div>
+<script src="config.js?v=6"></script>
+<script src="quiz.js?v=6"></script>
 </body>
 </html>
